@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnología y juventud desde el pensamiento complejo</title>
+<meta name="claude:search" content="Informe web que analiza cómo la tecnología digital afecta a la juventud, la cultura, la identidad, la política, la percepción social y el pensamiento, desde el pensamiento complejo de Edgar Morin. Incluye datos recientes, críticas de filósofos al modelo tecnológico actual, sus puntos fuertes, propuestas y bibliografía. Página larga de lectura con navegación por secciones, portada roja bermellón y un diagrama de red tejida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sofia+Sans+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fbf8f5,#120d0b);
+  --tint:light-dark(#f4eee9,#171110);
+  --card:light-dark(#ffffff,#1c1512);
+  --ink:light-dark(#171211,#f3ede9);
+  --mute:light-dark(#625954,#b5aba5);
+  --line:light-dark(#e6ddd7,#2f2623);
+  --acc:light-dark(#e8380c,#ff6a42);
+  --acc-d:light-dark(#b82a05,#ff8d6b);
+  --field:light-dark(#ff4a1c,#1c120e);
+  --fink:light-dark(#170705,#ff6a42);
+  --soft:light-dark(#fff0ea,#221612);
+  --shadow:light-dark(0 1px 2px rgba(60,20,8,.06),0 1px 2px rgba(0,0,0,.4));
+  --shadow-lg:light-dark(0 14px 34px -14px rgba(120,35,10,.28),0 14px 34px -14px rgba(0,0,0,.7));
+  --r:14px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ============ Base ============ */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.04;margin:0 0 .5em;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,56px);position:relative;padding-top:20px;margin-bottom:.6em}
+h2::before{content:"";position:absolute;top:0;left:0;width:56px;height:6px;border-radius:3px;background:var(--acc)}
+h3{font-size:clamp(22px,2.6vw,28px);margin-top:1.4em}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:var(--acc-d);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+a:hover{color:var(--acc)}
+strong{font-weight:600}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.band:nth-of-type(even){background:var(--tint)}
+.wrap{max-width:1240px;margin:0 auto}.txt{max-width:70ch}
+.txt p:first-child{font-size:1.06em}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll a{flex:none}
+em.n{font-style:normal;color:var(--mute);font-size:15px}
+
+/* ============ Barra de progreso ============ */
+#prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:20;background:transparent;pointer-events:none}
+#prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),#ffb199);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ============ Navegación ============ */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:2px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{position:relative;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+nav a.on{color:#fff;background:var(--acc)}
+:root[data-theme=dark] nav a.on,:root:not([data-theme=light]) nav a.on{color:var(--bg)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) nav a.on{color:#fff}}
+
+/* ============ Portada ============ */
+.hero{position:relative;overflow:hidden;background-color:var(--field);background-image:radial-gradient(900px 500px at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(700px 480px at 0% 100%,rgba(0,0,0,.18),transparent 60%);color:var(--fink);padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(48px,6vw,96px)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--fink) 22%,transparent) 1px,transparent 1.3px);background-size:22px 22px;opacity:.35;pointer-events:none;-webkit-mask-image:linear-gradient(115deg,transparent 35%,#000);mask-image:linear-gradient(115deg,transparent 35%,#000)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .kick{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;margin-bottom:1.4em}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:900;margin-bottom:.35em}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:36em}
+.hero .by{font-size:15px;opacity:.85;margin-top:1.6em}
+.hero svg{width:100%;height:auto;display:block;overflow:visible}
+.hero svg text{font-family:"Instrument Sans",sans-serif;font-weight:600}
+.hero svg .node{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.hero svg .node:hover{transform:scale(1.09)}
+.hero svg .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.4s ease-in-out infinite}
+.hero svg .orbit{animation:orbit 14s linear infinite;transform-origin:300px 260px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.cap{font-size:15px;text-align:center;margin-top:10px;opacity:.9}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ Cifras y conclusiones ============ */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.figs div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc)}
+.figs div:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.figs b{display:block;font:900 clamp(40px,4.8vw,60px)/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.figs span{display:block;font-size:15px;margin-top:8px;color:var(--mute)}
+.concl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:34px}
+.concl p{margin:0;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.concl strong{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:24px;font-weight:800;color:var(--acc);margin-bottom:2px}
+
+/* ============ Marco teórico ============ */
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:26px 0 8px}
+.three>div{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:var(--r);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.three>div:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.three h3{margin-top:0}
+.three .ic{display:block;width:72px;height:44px;margin-bottom:12px;color:var(--acc)}
+.read{background-color:var(--field);background-image:radial-gradient(600px 300px at 100% 0,rgba(255,255,255,.2),transparent 65%);color:var(--fink);padding:26px 28px;border-radius:var(--r);margin-top:30px;max-width:80ch;box-shadow:var(--shadow-lg);position:relative}
+.read h3{margin-top:0;font-size:26px}
+.read p:last-child{margin-bottom:0}
+.read a{color:inherit}
+dl.cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 20px;margin:0}
+dl.cx div{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;border-top:3px solid var(--acc)}
+dl.cx dt{font-weight:600;color:var(--acc-d)}dl.cx dd{margin:4px 0 0;font-size:16px}
+.band:nth-of-type(even) dl.cx div{background:var(--bg)}
+
+/* ============ Layout dos columnas / aside ============ */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow)}
+.side h3{margin-top:0}
+.side p:last-child{margin-bottom:0}
+.bars{margin:14px 0 10px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars i{display:block;height:34px;background:var(--acc);border-radius:6px;color:#fff;font:800 19px/34px "Sofia Sans Condensed",sans-serif;font-style:normal;padding-left:10px;transform-origin:0 50%}
+.bars i.lo{opacity:.62}
+.js .bars i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+.js .in .bars i{animation-play-state:running}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* ============ Tablas ============ */
+table{border-collapse:separate;border-spacing:0;width:100%;margin:20px 0;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600;color:var(--acc-d);border-bottom:2px solid var(--acc)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+td:first-child{font-weight:600}
+ul.pts{padding-left:1.2em}ul.pts li{margin-bottom:.7em}
+ul.pts li::marker{color:var(--acc);font-weight:700}
+
+/* ============ Política ============ */
+.gz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:24px 0}
+.gz>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);border-top:4px solid var(--acc);transition:transform .25s,box-shadow .25s}
+.gz>div:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.gz b{font-family:"Sofia Sans Condensed",sans-serif;font-size:26px;font-weight:800;display:block;margin-bottom:4px}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 20px}
+.risk p{padding:16px 18px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;border-left:4px solid var(--acc)}
+.band:nth-of-type(even) .risk p,.band:nth-of-type(even) .gz>div,.band:nth-of-type(even) .side{background:var(--bg)}
+
+/* ============ Pensamiento ============ */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:24px 0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg)}
+.vs>div{padding:26px}
+.vs>div:first-child{background:var(--soft)}
+.vs>div:last-child{background-color:var(--field);background-image:radial-gradient(500px 260px at 100% 0,rgba(255,255,255,.18),transparent 65%);color:var(--fink)}
+.vs>div:last-child ul.pts li::marker{color:currentColor}
+.vs h3{margin-top:0}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ Críticas ============ */
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:12px}
+.crit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 24px 14px;box-shadow:var(--shadow)}
+.crit h3{border-bottom:2px solid var(--acc);padding-bottom:8px;margin-top:.8em}
+.crit p{margin:0 0 12px;font-size:16px}
+.crit p b{color:var(--acc-d)}
+
+/* ============ Fortalezas ============ */
+ol.str{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding:0;margin:24px 0}
+ol.str li{counter-increment:f;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 18px 74px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+ol.str li:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+ol.str li::before{content:counter(f,decimal-leading-zero);position:absolute;left:18px;top:12px;font:900 38px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);opacity:.9}
+.band:nth-of-type(even) ol.str li,.band:nth-of-type(even) .props>div{background:var(--bg)}
+
+/* ============ Síntesis ============ */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 10px;counter-reset:s}
+.loop>div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;font-size:16px;box-shadow:var(--shadow)}
+.loop>div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font:800 22px/1 "Sofia Sans Condensed",sans-serif;margin-bottom:10px}
+.loop>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--acc);font-size:13px;line-height:1}
+.back{font-size:15px;color:var(--mute);margin:0 0 24px}
+@media(max-width:860px){.loop{grid-template-columns:minmax(0,1fr)}.loop>div:not(:last-child)::after{content:"↓";right:auto;left:30px;top:auto;bottom:-14px;transform:none}}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.props>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px 16px;box-shadow:var(--shadow)}
+.props h3{margin-top:.8em;border-bottom:2px solid var(--acc);padding-bottom:6px}
+.props ul{padding-left:1.1em;margin:0}.props li{margin-bottom:.55em;font-size:16px}
+.props li::marker{color:var(--acc)}
+.final{background-color:var(--field);background-image:radial-gradient(800px 380px at 100% 0,rgba(255,255,255,.22),transparent 60%),radial-gradient(600px 300px at 0 100%,rgba(0,0,0,.18),transparent 60%);color:var(--fink);margin-top:44px;padding:clamp(28px,4.5vw,56px);border-radius:20px;box-shadow:var(--shadow-lg)}
+.final h3{font-size:clamp(30px,3.8vw,44px);margin-top:0}
+.final p{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin-bottom:0}
+
+/* ============ Referencias y pie ============ */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 40px;font-size:15px}
+.refs h3{font-size:22px;color:var(--acc-d)}
+.refs ul{list-style:none;padding:0;margin:0}
+.refs li{padding:6px 0;border-bottom:1px solid var(--line)}
+footer{background-color:var(--field);color:var(--fink);padding:30px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer a{color:inherit;font-weight:600}
+
+/* ============ Controles flotantes ============ */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg);cursor:pointer;display:grid;place-items:center;font:600 18px/1 "Instrument Sans",sans-serif;transition:transform .2s,background .2s,opacity .25s}
+.fab:hover{transform:translateY(-2px);background:var(--soft)}
+#theme{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+#top{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 56px);opacity:0;pointer-events:none}
+#top.show{opacity:1;pointer-events:auto}
+
+/* ============ Aparición al hacer scroll ============ */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media print{nav,#prog,.fab{display:none!important}.js .rv{opacity:1;transform:none}.band{break-inside:avoid-page}}
+@media(max-width:600px){
+  body{font-size:16.5px}
+  table{font-size:14px;background:transparent;border:0;box-shadow:none}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:12px 14px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--acc-d)}
+  .stack td:empty{display:none}
+}
+</style>
+<script>
+document.documentElement.classList.add('js');
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+</script>
+</head>
+<body>
+
+<div id="prog" aria-hidden="true"><i></i></div>
+
+<nav aria-label="Secciones"><div class="scroll">
+<a href="#resumen">Resumen</a><a href="#marco">Marco</a><a href="#juventud">Juventud</a><a href="#cultura">Cultura</a><a href="#identidad">Identidad</a><a href="#politica">Política</a><a href="#percepcion">Percepción</a><a href="#pensamiento">Pensamiento</a><a href="#criticas">Críticas</a><a href="#fortalezas">Fortalezas</a><a href="#sintesis">Síntesis</a><a href="#referencias">Referencias</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<span class="kick">Pensamiento complejo · Edgar Morin</span>
+<h1>La tecnología no golpea a la juventud: se tejen juntas</h1>
+<p class="lead">Tecnología, jóvenes, cultura y política se producen mutuamente en un bucle recursivo. Este informe lo lee desde el pensamiento complejo de Edgar Morin: con sus daños, sus fortalezas y las condiciones que inclinan la balanza.</p>
+<p class="by">Informe · diciembre de 2026</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 600 520" role="img" aria-label="Red tejida: la tecnología en el centro conectada con juventud, cultura, identidad, política, percepción social y pensamiento, todos conectados entre sí">
+<g stroke="currentColor" fill="none">
+<polygon points="300,70 464.5,165 464.5,355 300,450 135.5,355 135.5,165" stroke-width="2.5"/>
+<g stroke-width="1.5" opacity=".45"><line x1="300" y1="70" x2="300" y2="450"/><line x1="464.5" y1="165" x2="135.5" y2="355"/><line x1="464.5" y1="355" x2="135.5" y2="165"/>
+<line x1="300" y1="70" x2="464.5" y2="355"/><line x1="464.5" y1="165" x2="300" y2="450"/><line x1="464.5" y1="355" x2="135.5" y2="355"/><line x1="300" y1="450" x2="135.5" y2="165"/><line x1="135.5" y1="355" x2="300" y2="70"/><line x1="135.5" y1="165" x2="464.5" y2="165"/></g>
+<g class="orbit"><circle cx="300" cy="260" r="95" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="395" cy="260" r="6" fill="currentColor" stroke="none"/></g>
+</g>
+<g fill="var(--field)" stroke="currentColor" stroke-width="2.5">
+<circle class="node" cx="300" cy="70" r="50"/><circle class="node" cx="464.5" cy="165" r="50"/><circle class="node" cx="464.5" cy="355" r="50"/><circle class="node" cx="300" cy="450" r="50"/><circle class="node" cx="135.5" cy="355" r="50"/><circle class="node" cx="135.5" cy="165" r="50"/>
+</g>
+<circle class="pulse" cx="300" cy="260" r="66" fill="currentColor"/>
+<g fill="currentColor" font-size="15" text-anchor="middle">
+<text x="300" y="75">Juventud</text><text x="464.5" y="170">Cultura</text><text x="464.5" y="360">Identidad</text><text x="300" y="455">Política</text><text x="135.5" y="352">Percepción</text><text x="135.5" y="370">social</text><text x="135.5" y="170">Pensamiento</text>
+</g>
+<text x="300" y="266" text-anchor="middle" font-size="18" fill="var(--field)">Tecnología</text>
+</svg>
+<figcaption class="cap">Complexus: lo que está tejido junto. Cada ámbito afecta y es afectado por la tecnología y por los demás.</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="resumen" style="border-top:0"><div class="wrap">
+<h2>Resumen: el modelo actual emancipa y aliena a la vez</h2>
+<div class="txt">
+<p>El modelo actual (plataformas privadas financiadas por publicidad, algoritmos de recomendación y, desde 2023, inteligencia artificial generativa) amplía el acceso al conocimiento, la expresión y la organización colectiva. También concentra poder, mercantiliza la atención y fragmenta la experiencia del mundo.</p>
+<p>La salida no es tecnofobia ni tecnoutopía, sino lo que Morin llama una <strong>reforma del pensamiento</strong>: educar para religar saberes, regular el poder de las plataformas y diseñar tecnologías al servicio de la autonomía humana.</p>
+</div>
+<div class="figs">
+<div><b>1 de 5</b><span>adolescentes de EE. UU. dice estar en TikTok o YouTube «casi constantemente» (Pew, 2025)</span></div>
+<div><b>64 %</b><span>de adolescentes de EE. UU. usa chatbots de IA; cerca de 3 de cada 10, a diario (Pew, 2025)</span></div>
+<div><b>4,7 M</b><span>cuentas de menores revocadas en Australia en el primer mes de su prohibición (2025-2026)</span></div>
+<div><b>3</b><span>gobiernos cayeron tras protestas de la Generación Z en 2025: Nepal, Madagascar y Perú</span></div>
+</div>
+<div class="concl">
+<p><strong>Juventud</strong>Vive en un continuo <em>onlife</em> (Floridi). El daño a la salud mental es real para algunos grupos, pero su causalidad sigue en disputa científica.</p>
+<p><strong>Cultura</strong>Pasa de la cultura de la obra a la del flujo: participativa, pero acelerada y gobernada por métricas.</p>
+<p><strong>Identidad</strong>El yo se vuelve proyecto visible y medible. Gana exploración y comunidad; pierde intimidad y estabilidad.</p>
+<p><strong>Política</strong>Movilizaciones juveniles sin precedentes, junto a polarización, desinformación y nuevas formas de control.</p>
+<p><strong>Percepción social</strong>El algoritmo filtra qué parte del mundo vemos; la realidad compartida se fragmenta.</p>
+<p><strong>Pensamiento</strong>La hiperconexión ofrece información sin precedentes, pero su formato favorece lo binario y reactivo. Solo el pensamiento complejo permite habitar bien este entorno.</p>
+</div>
+</div></section>
+
+<section class="band" id="marco"><div class="wrap">
+<h2>Marco teórico: pensar lo que está tejido junto</h2>
+<div class="txt">
+<p>El pensamiento complejo, formulado por Edgar Morin en <em>El Método</em> (1977-2004) e <em>Introducción al pensamiento complejo</em> (1990), rechaza explicar un fenómeno aislándolo de su contexto. Aplicado a la tecnología, obliga a dejar de preguntar solo «¿es buena o mala?» y a preguntar cómo se entrelazan técnica, economía, psique, cultura y poder.</p>
+<p>Morin se nutre de la cibernética (Norbert Wiener, Heinz von Foerster), la teoría de sistemas (Ludwig von Bertalanffy), la ecología de la mente (Gregory Bateson) y la termodinámica del no equilibrio (Ilya Prigogine). De ellos toma tres principios que estructuran este informe.</p>
+</div>
+<div class="three">
+<div><svg class="ic" viewBox="0 0 64 40" aria-hidden="true"><circle cx="22" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="20" r="15" fill="currentColor" opacity=".55"/></svg><h3>Dialógico</h3><p>Dos lógicas opuestas pueden ser complementarias e inseparables. La tecnología une y separa, informa y desinforma, libera y somete, al mismo tiempo.</p></div>
+<div><svg class="ic" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 20a12 12 0 0 1 24 0a12 12 0 0 0 24 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 20a12 12 0 0 1-24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/><path d="M58 14l4 6l-6 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Recursivo</h3><p>Los productos producen lo que los produce. Los jóvenes generan los datos que entrenan a los algoritmos, y esos algoritmos moldean después sus gustos, deseos e identidades.</p></div>
+<div><svg class="ic" viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="4" width="56" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="12" width="16" height="16" rx="2" fill="currentColor"/><rect x="28" y="16" width="8" height="8" fill="var(--card)"/></svg><h3>Hologramático</h3><p>La parte está en el todo y el todo en la parte. Un teléfono contiene la economía global; la sociedad entera se refleja en el <em>feed</em> de un adolescente.</p></div>
+</div>
+<h3>Otros conceptos clave</h3>
+<dl class="cx">
+<div><dt>Ecología de la acción</dt><dd>Toda acción escapa a la intención de su autor. Las redes nacieron para conectar y terminaron también polarizando: no fue planeado, fue emergente.</dd></div>
+<div><dt>Emergencia</dt><dd>El todo tiene propiedades que no están en las partes: viralidad, burbujas de filtro o protestas organizadas por Discord.</dd></div>
+<div><dt>Incertidumbre</dt><dd>Morin propone navegar un océano de incertidumbres entre archipiélagos de certeza. Aquí se distingue lo probado de lo debatido.</dd></div>
+<div><dt>Auto-eco-organización</dt><dd>El sujeto se organiza a sí mismo pero depende de su entorno. La autonomía juvenil se construye dentro de, y contra, el ecosistema digital.</dd></div>
+<div><dt>Paradigma de simplificación</dt><dd>El pensamiento que separa lo que está unido (ciencia y ética, técnica y sociedad) produce lo que Morin llama una «inteligencia ciega».</dd></div>
+</dl>
+<div class="read"><h3>Por qué este enfoque</h3><p>El debate público oscila entre el pánico moral («los móviles destruyen a los niños») y el solucionismo («la tecnología resolverá la educación»). El pensamiento complejo sostiene a la vez daños y beneficios, y busca las condiciones que inclinan la balanza. En <em>Los siete saberes necesarios para la educación del futuro</em> (UNESCO, 1999), Morin pedía enseñar el contexto, lo global, lo multidimensional y lo complejo: justo lo que el entorno digital fragmenta.</p></div>
+</div></section>
+
+<section class="band" id="juventud"><div class="wrap">
+<h2>1. Juventud: no usa la tecnología, vive en ella</h2>
+<div class="two">
+<div class="txt">
+<p>Luciano Floridi llama <em>onlife</em> a la condición en que ya no tiene sentido separar la vida conectada de la desconectada. Socialización, ocio, estudio, romance y trabajo pasan por pantallas. Según el <a href="https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/">Pew Research Center (2025)</a>, una generación ya aprende a preguntar a una máquina antes que a un libro o a un adulto; y en <a href="https://www.pewresearch.org/2026/02/24/how-teens-use-and-view-ai">2026</a> identificó las tareas escolares como uno de los usos principales de los chatbots.</p>
+<h3>La salud mental: una controversia abierta</h3>
+<ul class="pts">
+<li><strong>La tesis del daño.</strong> Jonathan Haidt (<em>La generación ansiosa</em>, 2024) sostiene que el paso de una infancia basada en el juego a una basada en el teléfono (2010-2015) causó una epidemia de ansiedad, depresión y autolesiones, sobre todo en chicas. Propone: sin smartphone antes de la secundaria, sin redes antes de los 16, escuelas sin móviles y más juego libre. Jean Twenge (<em>iGen</em>, 2017) defiende una tesis cercana.</li>
+<li><strong>La crítica metodológica.</strong> Candice Odgers, en <em>Nature</em> (2024), argumentó que la evidencia muestra correlaciones, no causalidad, y que el libro alimenta un pánico moral. Amy Orben y Andrew Przybylski (<em>Nature Human Behaviour</em>, 2019) estimaron que el uso digital explica una fracción mínima del bienestar adolescente. Christopher Ferguson duda de que los jóvenes sean más vulnerables a los medios que los adultos.</li>
+<li><strong>Lectura compleja.</strong> El efecto promedio puede ser pequeño y concentrarse en subgrupos vulnerables (ansiedad previa, acoso, comparación corporal). Además interactúa con otras causas: precariedad, crisis climática, pérdida de espacios de juego libre, presión académica. Buscar una única causa es el error del paradigma de simplificación.</li>
+</ul>
+</div>
+<aside class="side">
+<h3>El experimento australiano</h3>
+<p>El 10 de diciembre de 2025 Australia fue el primer país en prohibir las redes a menores de 16 años. En el primer mes se revocaron unos 4,7 millones de cuentas, pero el regulador eSafety reconoció que muchos menores ni siquiera pasaron verificaciones de edad.</p>
+<p style="font-weight:600;margin-bottom:0">Menores de 16 en redes sociales</p>
+<div class="bars">
+<div class="r"><span>Antes</span><i style="width:99%">49,7 %</i></div>
+<div class="r"><span>Tras la ley</span><i class="lo" style="width:63%">31,3 %</i></div>
+</div>
+<p><em class="n">Fuente: eSafety, vía <a href="https://www.biobiochile.cl/noticias/sociedad/debate/2026/03/31/australia-endurecio-el-acceso-a-redes-para-menores-ellos-encontraron-como-burlar-el-sistema.shtml">BioBioChile</a> (2026).</em></p>
+<p>Una evaluación en el <em>BMJ</em> calificó la implementación de «limitada»: los menores la eluden con cuentas falsas, navegadores privados o perfiles de adultos (<a href="https://www.revistaeyn.com/tecnologia-cultura-digital/estudio-prohibicion-de-redes-a-menores-en-australia-ha-tenido-escaso-impacto-AC31223030">E&amp;N</a>). Aun así, el Reino Unido anunció su propia prohibición desde mayo de 2027 (<a href="https://www.perfil.com/internacional/australia-cumple-un-ano-con-la-prohibicion-de-redes-sociales-para-menores-de-16-anos-por-que-la-medida-no-funciono-como-esperaba-aAdrZ1Y5tGIs">Perfil</a>).</p>
+<p><strong>Lectura compleja:</strong> la prohibición trata un problema sistémico (modelo de negocio, diseño adictivo, soledad, falta de alternativas presenciales) con una medida lineal. Tiene valor simbólico, pero no sustituye la transformación del ecosistema.</p>
+</aside>
+</div>
+<h3>Efectos ambivalentes en la vida juvenil</h3>
+<table class="stack">
+<thead><tr><th>Dimensión</th><th>Efectos positivos</th><th>Efectos negativos</th></tr></thead>
+<tbody>
+<tr><td>Socialización</td><td>Amistades a distancia; comunidades para jóvenes LGBTIQ+, neurodivergentes o aislados</td><td>Comparación social constante, ciberacoso, miedo a perderse algo (FOMO)</td></tr>
+<tr><td>Aprendizaje</td><td>Tutoriales, cursos gratuitos, IA como tutor personalizado</td><td>Dependencia de la IA, atención fragmentada, menos esfuerzo cognitivo</td></tr>
+<tr><td>Sueño y cuerpo</td><td>Apps de salud y deporte</td><td>Desplazamiento del sueño, sedentarismo, ideales corporales irreales</td></tr>
+<tr><td>Economía</td><td>Emprendimiento digital, trabajo de creador, freelance global</td><td>Precariedad de plataformas, apuestas en línea, consumo impulsivo</td></tr>
+<tr><td>Seguridad</td><td>Acceso a ayuda y líneas de apoyo</td><td>Sextorsión, grooming, exposición a contenido dañino</td></tr>
+</tbody></table>
+<div class="read"><h3>Stiegler: ¿quién forma la atención?</h3><p>En <em>Tomar cuidado de la juventud y de las generaciones</em> (2008), Bernard Stiegler advirtió que las industrias de la atención capturan el tiempo de los jóvenes antes de que familia y escuela formen su atención profunda. La cuestión no es el aparato, sino quién forma la atención de una generación y con qué fines.</p></div>
+</div></section>
+
+<section class="band" id="cultura"><div class="wrap">
+<h2>2. Cultura: de la obra al flujo</h2>
+<div class="txt"><p>La cultura digital pasa de la obra (el libro, el disco, la película, consumidos completos) al flujo: fragmentos breves, infinitos, remezclados y ordenados por un algoritmo. Marshall McLuhan lo anticipó en 1964: «el medio es el mensaje».</p></div>
+<dl class="cx" style="margin-top:22px">
+<div><dt>Cultura participativa</dt><dd>Henry Jenkins (<em>Convergence Culture</em>, 2006): los jóvenes remezclan, comentan y crean <em>fan fiction</em>, memes y videos. Pierre Lévy habló de una «inteligencia colectiva».</dd></div>
+<div><dt>Meme e ironía</dt><dd>El humor compartido es lenguaje generacional. Las protestas de 2025 usaron como símbolo la bandera pirata del anime <em>One Piece</em>: la cultura pop global hecha código político.</dd></div>
+<div><dt>Hibridación global-local</dt><dd>Néstor García Canclini describió las «culturas híbridas» (1990). Un adolescente costarricense escucha K-pop, reguetón y música local en la misma lista; las culturas minoritarias quedan bajo presión.</dd></div>
+<div><dt>Aceleración</dt><dd>Hartmut Rosa (<em>Aceleración</em>, 2005): la tecnología acelera el ritmo de vida. Las tendencias duran semanas y el pasado se olvida rápido.</dd></div>
+<div><dt>Algoritmización del gusto</dt><dd>Las plataformas no solo distribuyen cultura: la seleccionan. Canciones con el estribillo en los primeros segundos para sobrevivir al <em>scroll</em>. Un curador invisible que no rinde cuentas.</dd></div>
+<div><dt>IA generativa</dt><dd>Democratiza la creación, pero abre debates sobre autoría, derechos de artistas, saturación de contenido y valor del esfuerzo creativo.</dd></div>
+</dl>
+<div class="read"><h3>Lectura compleja</h3><p>Nunca hubo tanta cultura accesible, y nunca fue tan fácil quedar encerrado en un nicho. Walter Benjamin (1936) veía en la reproducción técnica la pérdida del «aura» y un potencial democratizador; Guy Debord (1967) y Jean Baudrillard (1981) aportan la versión crítica: la imagen sustituye a la experiencia. Jesús Martín-Barbero recuerda que los jóvenes resignifican los medios desde sus propias mediaciones (familia, barrio, clase): la misma plataforma produce culturas distintas en Lima, Seúl o San José.</p></div>
+</div></section>
+
+<section class="band" id="identidad"><div class="wrap">
+<h2>3. Identidad: del yo interior al yo exhibido</h2>
+<div class="two">
+<div class="txt">
+<p>En la adolescencia la identidad se construye por exploración, reconocimiento y pertenencia. El entorno digital multiplica las tres, pero las somete a la lógica de la visibilidad y la métrica: el <em>like</em>, el seguidor, la vista.</p>
+<ul class="pts">
+<li><strong>Erving Goffman</strong> (1959) describió la vida social como escena con fachada y trastienda. Las redes convierten la trastienda en escenario permanente.</li>
+<li><strong>Paula Sibilia</strong> (<em>La intimidad como espectáculo</em>, 2008) muestra el paso de una subjetividad formada en la lectura y el diario íntimo a otra que existe en la medida en que es vista.</li>
+<li><strong>Byung-Chul Han</strong> (<em>Psicopolítica</em>, 2014): el «sujeto del rendimiento» se explota a sí mismo creyendo que se realiza. El perfil es marca; la autoestima, una cifra.</li>
+<li><strong>Zygmunt Bauman</strong> (<em>Modernidad líquida</em>, 2000): identidades flexibles, revisables y precarias; probar versiones del yo puede liberar o angustiar.</li>
+<li><strong>Sherry Turkle</strong> (<em>Alone Together</em>, 2011; <em>En defensa de la conversación</em>, 2015): la conexión constante puede reemplazar la conversación profunda y la capacidad de estar a solas, base de la empatía.</li>
+<li><strong>danah boyd</strong> (<em>It's Complicated</em>, 2014): los jóvenes usan las redes como antes la plaza o el centro comercial, para estar con sus pares lejos de los adultos. Parte del problema es la pérdida de espacios físicos de autonomía.</li>
+</ul>
+</div>
+<aside class="side">
+<h3>Comunidad y riesgo, en el mismo sistema</h3>
+<p>Las redes dan a jóvenes de minorías sexuales, étnicas, neurodivergentes o rurales comunidades de reconocimiento que su entorno no les da. Pero los mismos sistemas empujan contenidos extremos: comunidades «pro-ana», «manosfera» misógina, radicalización. El algoritmo no distingue pertenencia sana de dañina: optimiza tiempo de uso.</p>
+<p>La IA conversacional añade compañeros virtuales siempre complacientes. Pueden aliviar la soledad, pero no preparan para la alteridad real del otro.</p>
+<p><strong>Lectura compleja:</strong> Morin define al ser humano como <em>homo complexus</em>: sapiens y demens, racional y afectivo. La identidad digital no es «falsa» frente a una «real»: el joven crea su perfil y el perfil recrea al joven. La pregunta es si conserva la capacidad de decidir quién quiere ser.</p>
+</aside>
+</div>
+</div></section>
+
+<section class="band" id="politica"><div class="wrap">
+<h2>4. Política: la misma red que organiza también vigila</h2>
+<div class="txt"><p>Desde septiembre de 2025, jóvenes de Asia, África y América Latina protagonizaron protestas masivas contra sus gobiernos, organizadas sin partidos ni sindicatos.</p></div>
+<div class="gz">
+<div><b>Nepal</b>Las protestas empezaron contra el bloqueo de 26 aplicaciones, pero el enojo de fondo era la corrupción, el desempleo y la desigualdad (<a href="https://es.ara.cat/opinion/generacion-z-desigualdad_129_5542818.html">Ara</a>). Tras la caída del primer ministro, una votación en Discord llevó a la exjueza Sushila Karki al gobierno interino (<a href="https://www.giga-hamburg.de/publications/giga-focus/from-screens-to-streets-a-new-wave-of-youth-led-protests">GIGA</a>).</div>
+<div><b>Madagascar, Perú, Marruecos</b>En Nepal, Madagascar y Perú las movilizaciones hicieron caer al Ejecutivo (<a href="https://elordenmundial.com/protestas-generacion-z-asia-africa-america-latina-politica/">El Orden Mundial</a>). En Marruecos, Gen Z 212 se organizó en Discord y TikTok, con un aumento del uso de VPN para evadir bloqueos (<a href="https://www.ciperchile.cl/?p=190449">CIPER</a>).</div>
+<div><b>El patrón</b>Videos de TikTok que se vuelven marchas, servidores de Discord como asambleas, memes como consignas y símbolos compartidos entre continentes (<a href="https://globalvoices.org/2025/11/24/the-flashpoint-generation-how-gen-z-is-rewriting-the-rules-of-protest-the-world-over/">Global Voices</a>).</div>
+</div>
+<div class="txt"><p>Estos casos desmienten el estereotipo de una juventud apática. Manuel Castells (<em>Redes de indignación y esperanza</em>, 2012) ya los había analizado en la Primavera Árabe, el 15M y Occupy: movimientos en red, horizontales y sin líderes formales. Rossana Reguillo (<em>Paisajes insurrectos</em>, 2017) estudió cómo los jóvenes latinoamericanos convierten las redes en territorio de disputa política.</p></div>
+<h3>Los riesgos para la democracia</h3>
+<div class="risk">
+<p><strong>Polarización.</strong> Cass Sunstein (<em>#Republic</em>, 2017) y Eli Pariser (<em>El filtro burbuja</em>, 2011) advierten que la personalización reduce la exposición a ideas distintas. La evidencia sobre burbujas es mixta, pero el algoritmo premia la indignación.</p>
+<p><strong>Desinformación.</strong> Deepfakes e IA abaratan las falsedades. Cambridge Analytica (2018) mostró cómo los datos personales sirven para microsegmentar mensajes políticos.</p>
+<p><strong>Infocracia.</strong> Byung-Chul Han (2021): la democracia degenera cuando la información circula más rápido que la capacidad de deliberar.</p>
+<p><strong>Poder de las plataformas.</strong> Pocas empresas deciden qué discurso se amplifica. Yanis Varoufakis (<em>Tecnofeudalismo</em>, 2023) las describe como feudos que extraen rentas.</p>
+<p><strong>Vigilancia estatal.</strong> Los gobiernos que enfrentan protestas digitales bloquean internet, rastrean activistas o, como en Nepal, intentan prohibir plataformas.</p>
+<p><strong>Política como espectáculo.</strong> Neil Postman (<em>Divertirse hasta morir</em>, 1985) advirtió que la televisión volvía la política entretenimiento. En redes, el candidato es <em>influencer</em> y el debate, un clip viral.</p>
+</div>
+<div class="read"><h3>Lectura compleja</h3><p>La tecnología que permitió a la juventud nepalí derribar un gobierno es la que permite a otros gobiernos vigilarla. La protesta digital es eficaz para derribar, menos para construir instituciones duraderas: la tensión entre horizontalidad y organización sigue abierta. Morin (<em>La vía</em>, 2011) llama a una «política de civilización» que combine lo global y lo local, y la regeneración democrática con la regulación del poder técnico-económico.</p></div>
+</div></section>
+
+<section class="band" id="percepcion"><div class="wrap">
+<h2>5. Percepción social: millones de mundos personalizados</h2>
+<div class="txt"><p>La imagen que una persona se forma de la sociedad y de lo «normal» está hoy mediada por algoritmos que deciden qué vemos, en qué orden y con qué frecuencia. Ya no compartimos un mismo «mundo común», en el sentido de Hannah Arendt.</p></div>
+<div class="two">
+<div>
+<h3 style="margin-top:.4em">Mecanismos de distorsión</h3>
+<ul class="pts">
+<li><strong>Sesgo de visibilidad.</strong> Circula lo llamativo, no lo frecuente: violencia, lujo, conflicto, cuerpos «perfectos». Los jóvenes comparan su vida real con la vitrina editada de los demás.</li>
+<li><strong>Falso consenso.</strong> Dentro de una comunidad algorítmica, una opinión minoritaria parece universal; alimenta tanto la confianza ilusoria como el miedo.</li>
+<li><strong>Hiperrealidad.</strong> Filtros, deepfakes e imágenes de IA hacen difícil distinguir lo auténtico. El resultado no es solo creer lo falso, sino dudar de todo (Baudrillard).</li>
+<li><strong>Sesgo algorítmico.</strong> Cathy O'Neil (2016) y Safiya Umoja Noble (2018) mostraron cómo los algoritmos amplifican prejuicios de raza, género y clase bajo apariencia de objetividad.</li>
+<li><strong>Saturación.</strong> El flujo de tragedias puede producir indiferencia. Susan Sontag (<em>Ante el dolor de los demás</em>, 2003) ya preguntaba qué nos hace la exposición repetida al sufrimiento ajeno.</li>
+</ul>
+</div>
+<aside class="side">
+<h3>Lo que también se ve mejor</h3>
+<p>La misma tecnología hace visibles realidades antes ocultas. #MeToo (2017) o las denuncias de violencia policial grabadas con teléfonos cambiaron la percepción pública de problemas que los medios ignoraban. Los jóvenes conocen otras culturas e idiomas con facilidad inédita, lo que puede ampliar la conciencia planetaria que Morin llama «Tierra-Patria».</p>
+<p><strong>Lectura compleja:</strong> cada <em>feed</em> es un fragmento que contiene una imagen del todo, deformada por la lógica que la seleccionó. Morin habla de las «cegueras del conocimiento». Hoy combatirlas exige alfabetización algorítmica: saber que lo que veo no es el mundo, sino una selección optimizada para retener mi atención.</p>
+</aside>
+</div>
+</div></section>
+
+<section class="band" id="pensamiento"><div class="wrap">
+<h2>6. Pensamiento: el mundo más complejo, en el formato más simple</h2>
+<div class="txt"><p>Esta es la paradoja central: el mundo nunca fue tan interconectado, es decir, tan complejo, y el formato dominante de la información nunca fue tan fragmentario. La tecnología exige pensamiento complejo y, a la vez, erosiona sus condiciones.</p></div>
+<div class="vs">
+<div><h3>Lo que simplifica</h3><ul class="pts">
+<li><strong>Atención fragmentada.</strong> Nicholas Carr (<em>Superficiales</em>, 2010) y Maryanne Wolf (<em>Lector, vuelve a casa</em>, 2018): la lectura profunda se entrena y puede atrofiarse.</li>
+<li><strong>Pensamiento binario.</strong> Me gusta / no me gusta, a favor / en contra: lo contrario del principio dialógico.</li>
+<li><strong>Descontextualización.</strong> Un clip de 15 segundos arranca una frase de su contexto; conocer es contextualizar.</li>
+<li><strong>Inmediatez.</strong> Jonathan Crary (<em>24/7</em>, 2013): un capitalismo sin pausa ni sueño impide la reflexión lenta.</li>
+<li><strong>Delegación en la IA.</strong> Platón, en el <em>Fedro</em>, temía que la escritura diera apariencia de sabiduría sin sabiduría. Stiegler lo retoma: toda técnica es <em>pharmakon</em>, remedio y veneno.</li>
+<li><strong>Proletarización del espíritu.</strong> Para Stiegler, la industria digital puede quitar el saber-pensar como la industria quitó el saber-hacer.</li>
+</ul></div>
+<div><h3>Lo que puede complejizar</h3><ul class="pts">
+<li><strong>Interdisciplinariedad.</strong> De biología a economía e historia en minutos: bien guiada, es la «religación de saberes» que propone Morin.</li>
+<li><strong>Simulaciones.</strong> Juegos de estrategia, modelos interactivos y visualizaciones permiten experimentar con sistemas dinámicos.</li>
+<li><strong>Inteligencia colectiva.</strong> Wikipedia y el software libre muestran que la cooperación en red produce saberes complejos.</li>
+<li><strong>IA socrática.</strong> Usada con intención pedagógica, la IA puede preguntar, contraargumentar y ofrecer varias perspectivas en lugar de respuestas cerradas.</li>
+</ul></div>
+</div>
+<div class="read"><h3>Una cabeza bien puesta</h3><p>El resultado depende menos del artefacto que de su ecología: la educación de la persona, el modelo de negocio de la plataforma, el tiempo disponible para reflexionar. Morin, retomando a Montaigne, pide «una cabeza bien puesta» antes que «una cabeza bien llena»: no acumular datos, sino organizarlos, relacionarlos y darles sentido.</p></div>
+</div></section>
+
+<section class="band" id="criticas"><div class="wrap">
+<h2>7. Críticas filosóficas al modelo actual</h2>
+<div class="txt"><p>El «modelo actual» es un ecosistema concreto: plataformas privadas globales, financiadas por publicidad y extracción de datos, que optimizan el tiempo de uso con algoritmos, a las que se suma la IA generativa. Las críticas se agrupan en cinco familias.</p></div>
+<div class="crit">
+<div><h3>La técnica como modo de ver el mundo</h3>
+<p><b>Martin Heidegger</b> (<em>La pregunta por la técnica</em>, 1954). La técnica moderna revela todo como <em>Gestell</em>: recurso disponible. Hoy el usuario lo es literalmente: datos y atención.</p>
+<p><b>Jacques Ellul</b> (<em>La técnica o el reto del siglo</em>, 1954). La técnica se vuelve autónoma: crece por su lógica de eficiencia y la sociedad se adapta a ella.</p>
+<p><b>Herbert Marcuse</b> (<em>El hombre unidimensional</em>, 1964). La sociedad tecnológica neutraliza la crítica con confort y produce un pensamiento incapaz de imaginar alternativas.</p>
+<p><b>Neil Postman</b> (<em>Tecnópolis</em>, 1992). Una cultura que subordina todas sus formas de vida a la soberanía de la técnica.</p></div>
+<div><h3>Economía de la atención y los datos</h3>
+<p><b>Shoshana Zuboff</b> (<em>La era del capitalismo de la vigilancia</em>, 2019). La experiencia humana es materia prima gratuita para vender predicciones de conducta; la meta es modificarla.</p>
+<p><b>Yanis Varoufakis</b> (<em>Tecnofeudalismo</em>, 2023). «Feudos en la nube» donde los usuarios trabajan gratis generando datos y los vendedores pagan rentas.</p>
+<p><b>Jaron Lanier</b> (<em>Diez razones para borrar tus redes sociales de inmediato</em>, 2018). Critica el negocio de modificar conductas a cambio del dinero de terceros.</p>
+<p><b>Bernard Stiegler</b> (<em>La técnica y el tiempo</em>, 1994-2001). Las industrias culturales «proletarizan» la memoria, el deseo y el juicio.</p></div>
+<div><h3>Subjetividad y cansancio</h3>
+<p><b>Byung-Chul Han</b> (<em>La sociedad del cansancio</em>, 2010; <em>En el enjambre</em>, 2013; <em>No-cosas</em>, 2021). El poder ya no prohíbe: seduce. El enjambre digital suma individuos aislados sin un «nosotros».</p>
+<p><b>Zygmunt Bauman</b> (<em>Amor líquido</em>, 2003). Los vínculos se vuelven conexiones que se crean y se borran con un clic.</p>
+<p><b>Mark Fisher</b> (<em>Realismo capitalista</em>, 2009). Describió en sus estudiantes una «hedonia depresiva»: solo buscar placer inmediato, conectados sin pausa.</p>
+<p><b>Éric Sadin</b> (<em>La era del individuo tirano</em>, 2020). La tecnología crea individuos que se sienten el centro del mundo y erosiona el compromiso común.</p></div>
+<div><h3>Solucionismo y poder algorítmico</h3>
+<p><b>Evgeny Morozov</b> (<em>La locura del solucionismo tecnológico</em>, 2013). Convertir problemas políticos en problemas técnicos resolubles con una app.</p>
+<p><b>Kate Crawford</b> (<em>Atlas de la IA</em>, 2021). La IA depende de minerales, trabajo precario, energía y datos tomados sin consentimiento.</p>
+<p><b>Néstor García Canclini</b> (<em>Ciudadanos reemplazados por algoritmos</em>, 2019). En América Latina, la ciudadanía pierde capacidad de decisión frente a corporaciones y algoritmos opacos.</p>
+<p><b>Yuval Noah Harari</b> (<em>Nexus</em>, 2024). La IA es el primer actor no humano capaz de producir ideas y decisiones, lo que amenaza el control humano de la información.</p></div>
+<div><h3>Desde el pensamiento complejo</h3>
+<p><b>Edgar Morin</b> no rechaza la técnica. Critica el «cuatrimotor» ciencia-técnica-economía-beneficio que impulsa a la nave Tierra sin piloto. Su crítica es epistemológica: el modelo reduce lo humano a lo cuantificable (clics, tiempo, datos) y pierde lo que no se mide: sentido, amor, poesía, comprensión del otro.</p></div>
+<div><h3>Críticas a las críticas</h3>
+<p>Algunas caen en el <b>determinismo tecnológico</b> e ignoran mediaciones culturales y agencia juvenil.</p>
+<p>Otras repiten el <b>pánico moral</b> que acompañó a la novela, el cine, la radio, la televisión y los videojuegos.</p>
+<p>Muchas nacen en Europa o EE. UU. y olvidan que en el <b>Sur Global</b> el teléfono suele ser la única puerta a la educación, la banca o la participación.</p>
+<p>Algunos diagnósticos, como los de Han, son sugerentes pero con <b>poca base empírica</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="fortalezas"><div class="wrap">
+<h2>8. Puntos fuertes del modelo actual</h2>
+<div class="txt"><p>Un análisis complejo no puede ser solo una lista de daños. El modelo actual ha producido beneficios reales y masivos, sobre todo para quienes antes estaban excluidos del conocimiento y de la voz pública.</p></div>
+<ol class="str">
+<li><strong>Democratización del conocimiento.</strong> Cursos abiertos, bibliotecas digitales, Wikipedia y la IA ponen en un teléfono recursos antes exclusivos de universidades de élite. Yochai Benkler (<em>La riqueza de las redes</em>, 2006) mostró el valor de la producción colaborativa.</li>
+<li><strong>Voz para los sin voz.</strong> Grupos marginados narran su realidad sin depender de los medios tradicionales; las protestas de 2025 lo muestran.</li>
+<li><strong>Comunidad y apoyo.</strong> Para jóvenes aislados, con discapacidad, de minorías o rurales, comunidades e información de salud que pueden ser vitales.</li>
+<li><strong>Creatividad y economía.</strong> Cualquiera publica música, arte, video o software ante una audiencia global. El costo de crear y distribuir cultura cayó casi a cero.</li>
+<li><strong>Conciencia planetaria.</strong> Multilingüismo, intercambio cultural y problemas comunes como el clima: Fridays for Future se coordinó a escala mundial. Una forma concreta de la «Tierra-Patria».</li>
+<li><strong>Gratuidad y escala.</strong> El modelo publicitario también permite que miles de millones usen servicios avanzados sin pagar, decisivo en países de ingresos bajos y medios.</li>
+<li><strong>Innovación acelerada.</strong> Avances rápidos en comunicación, traducción automática, accesibilidad (subtítulos, lectores de pantalla) e IA aplicada a ciencia y medicina.</li>
+<li><strong>Resiliencia en crisis.</strong> En la pandemia de COVID-19 la infraestructura digital sostuvo educación, trabajo y vínculos, aunque con grandes desigualdades.</li>
+<li><strong>Transparencia.</strong> Cada teléfono convierte a un ciudadano en testigo; abusos antes ocultos hoy se documentan.</li>
+<li><strong>Capacidad de autocorrección.</strong> El debate empujó el Reglamento de Servicios Digitales y la Ley de IA europeos, controles parentales, escuelas sin móviles y funciones de bienestar digital.</li>
+</ol>
+<div class="read"><h3>Lectura compleja</h3><p>Lévy, Jenkins y Floridi representan una visión más optimista; Floridi propone habitar éticamente la «infoesfera» en lugar de rechazarla. Desde el principio dialógico, fortalezas y críticas conviven: la gratuidad que democratiza es la que convierte al usuario en producto; la conexión que organiza la protesta permite la vigilancia.</p></div>
+</div></section>
+
+<section class="band" id="sintesis"><div class="wrap">
+<h2>9. Síntesis: un bucle que nadie controla del todo</h2>
+<div class="txt"><p>La tecnología no es la causa única de los problemas juveniles ni su salvación: es un nodo en un sistema de economía, educación, familia, Estado, cultura y psique. Sus efectos dependen de tres variables: el modelo de negocio que la financia, la educación de quien la usa y las instituciones que la regulan.</p></div>
+<div class="loop" aria-label="Bucle recursivo en cinco pasos">
+<div>Las plataformas diseñan algoritmos para maximizar la atención.</div>
+<div>Los jóvenes, buscando pertenencia, entregan tiempo y datos.</div>
+<div>Esos datos entrenan algoritmos que captan mejor la atención.</div>
+<div>Los algoritmos moldean gustos, identidades, percepciones y opiniones.</div>
+<div>La juventud transformada produce cultura, datos, regulación y protesta, que vuelven a cambiar el sistema.</div>
+</div>
+<p class="back">El paso 5 vuelve al 1. Por eso las soluciones lineales (prohibir, o confiar ciegamente en el mercado) suelen fallar.</p>
+<div class="props">
+<div><h3>Educación</h3><ul>
+<li>Enseñar los siete saberes de Morin: cegueras del conocimiento, conocimiento pertinente, condición humana, identidad terrenal, incertidumbre, comprensión y ética del género humano.</li>
+<li>Alfabetización algorítmica: cómo funcionan los algoritmos, qué es un sesgo, cómo verificar una fuente o detectar un deepfake.</li>
+<li>IA como herramienta de pensamiento, no de sustitución: preguntar, contrastar, argumentar.</li>
+<li>Proteger la lectura profunda, la conversación y el juego libre.</li></ul></div>
+<div><h3>Regulación y diseño</h3><ul>
+<li>Transparencia algorítmica y auditorías independientes.</li>
+<li>Regular el diseño adictivo (scroll infinito, reproducción automática, notificaciones), no solo prohibir por edad.</li>
+<li>Alternativas públicas, cooperativas o abiertas, e interoperabilidad entre plataformas.</li>
+<li>Evaluar políticas con evidencia y corregirlas, como enseña el caso australiano.</li></ul></div>
+<div><h3>Familia y comunidad</h3><ul>
+<li>Acompañar más que vigilar: hablar de lo que ven y sienten en línea.</li>
+<li>Recuperar espacios físicos de autonomía juvenil: plazas, deporte, cultura, voluntariado.</li>
+<li>Que los adultos modelen un uso consciente.</li></ul></div>
+<div><h3>Persona</h3><ul>
+<li>Practicar el autoexamen: ¿qué busco al abrir una aplicación y qué encuentro?</li>
+<li>Diversificar las fuentes y exponerse a ideas contrarias.</li>
+<li>Cultivar la atención como bien propio, no como recurso ajeno.</li></ul></div>
+</div>
+<div class="final"><h3>Conclusión</h3><p>Morin advirtió que una inteligencia que solo sabe separar rompe lo complejo del mundo en fragmentos inconexos. La tecnología actual puede ser la mayor máquina de fragmentación jamás creada o una herramienta para religar saberes, personas y pueblos. La juventud que organiza protestas en Discord, aprende con IA y construye identidades en red no es víctima pasiva ni vanguardia ingenua: es el sujeto que decidirá qué posibilidad prevalece. Que lo haga con un pensamiento complejo es la tarea educativa y política central de nuestro tiempo.</p></div>
+</div></section>
+
+<section class="band" id="referencias"><div class="wrap">
+<h2>Referencias</h2>
+<div class="refs">
+<div><h3>Pensamiento complejo</h3><ul>
+<li>Morin, E. (1977-2004). <em>El Método</em> (6 vols.). Cátedra.</li>
+<li>Morin, E. (1990). <em>Introducción al pensamiento complejo</em>. Gedisa.</li>
+<li>Morin, E. y Kern, A. B. (1993). <em>Tierra-Patria</em>. Kairós.</li>
+<li>Morin, E. (1999). <em>La cabeza bien puesta</em>. Nueva Visión.</li>
+<li>Morin, E. (1999). <em>Los siete saberes necesarios para la educación del futuro</em>. UNESCO.</li>
+<li>Morin, E. (2011). <em>La vía</em>. Paidós.</li>
+<li>Bateson, G. (1972). <em>Pasos hacia una ecología de la mente</em>.</li>
+<li>Prigogine, I. (1996). <em>El fin de las certidumbres</em>.</li>
+<li>von Foerster, H. (1991). <em>Las semillas de la cibernética</em>. Gedisa.</li>
+</ul>
+<h3>Juventud y salud mental</h3><ul>
+<li>Twenge, J. (2017). <em>iGen</em>.</li>
+<li>Orben, A. y Przybylski, A. (2019). The association between adolescent well-being and digital technology use. <em>Nature Human Behaviour</em>, 3, 173-182.</li>
+<li>Haidt, J. (2024). <em>La generación ansiosa</em>.</li>
+<li>Odgers, C. (2024). The great rewiring: is social media really behind an epidemic of teenage mental illness? <em>Nature</em>, 628.</li>
+</ul></div>
+<div><h3>Filosofía y crítica de la técnica</h3><ul>
+<li>Benjamin, W. (1936). <em>La obra de arte en la época de su reproductibilidad técnica</em>.</li>
+<li>Ellul, J. (1954). <em>La técnica o el reto del siglo</em>.</li>
+<li>Heidegger, M. (1954). <em>La pregunta por la técnica</em>.</li>
+<li>Marcuse, H. (1964). <em>El hombre unidimensional</em>.</li>
+<li>McLuhan, M. (1964). <em>Comprender los medios de comunicación</em>.</li>
+<li>Debord, G. (1967). <em>La sociedad del espectáculo</em>.</li>
+<li>Baudrillard, J. (1981). <em>Cultura y simulacro</em>.</li>
+<li>Postman, N. (1985). <em>Divertirse hasta morir</em>; (1992). <em>Tecnópolis</em>.</li>
+<li>Stiegler, B. (1994-2001). <em>La técnica y el tiempo</em>; (2008). <em>Tomar cuidado de la juventud y de las generaciones</em>.</li>
+<li>Bauman, Z. (2000). <em>Modernidad líquida</em>; (2003). <em>Amor líquido</em>.</li>
+<li>Rosa, H. (2005). <em>Aceleración</em>.</li>
+<li>Fisher, M. (2009). <em>Realismo capitalista</em>.</li>
+<li>Han, B.-C. (2010). <em>La sociedad del cansancio</em>; (2013). <em>En el enjambre</em>; (2014). <em>Psicopolítica</em>; (2021). <em>Infocracia</em>; (2021). <em>No-cosas</em>.</li>
+<li>Crary, J. (2013). <em>24/7</em>.</li>
+<li>Morozov, E. (2013). <em>La locura del solucionismo tecnológico</em>.</li>
+<li>Floridi, L. (2014). <em>La cuarta revolución</em>; (2015). <em>The Onlife Manifesto</em>.</li>
+<li>Sadin, É. (2016). <em>La siliconización del mundo</em>; (2020). <em>La era del individuo tirano</em>.</li>
+<li>Lanier, J. (2018). <em>Diez razones para borrar tus redes sociales de inmediato</em>.</li>
+<li>Zuboff, S. (2019). <em>La era del capitalismo de la vigilancia</em>.</li>
+<li>Crawford, K. (2021). <em>Atlas de la IA</em>.</li>
+<li>Varoufakis, Y. (2023). <em>Tecnofeudalismo</em>.</li>
+<li>Harari, Y. N. (2024). <em>Nexus</em>.</li>
+</ul></div>
+<div><h3>Cultura, identidad y sociedad red</h3><ul>
+<li>Goffman, E. (1959). <em>La presentación de la persona en la vida cotidiana</em>.</li>
+<li>Martín-Barbero, J. (1987). <em>De los medios a las mediaciones</em>.</li>
+<li>García Canclini, N. (1990). <em>Culturas híbridas</em>; (2019). <em>Ciudadanos reemplazados por algoritmos</em>.</li>
+<li>Lévy, P. (1994). <em>La inteligencia colectiva</em>.</li>
+<li>Castells, M. (1996). <em>La sociedad red</em>; (2012). <em>Redes de indignación y esperanza</em>.</li>
+<li>Jenkins, H. (2006). <em>Convergence Culture</em>.</li>
+<li>Benkler, Y. (2006). <em>La riqueza de las redes</em>.</li>
+<li>Sibilia, P. (2008). <em>La intimidad como espectáculo</em>.</li>
+<li>Carr, N. (2010). <em>Superficiales</em>.</li>
+<li>Pariser, E. (2011). <em>El filtro burbuja</em>.</li>
+<li>Turkle, S. (2011). <em>Alone Together</em>; (2015). <em>En defensa de la conversación</em>.</li>
+<li>boyd, d. (2014). <em>It's Complicated</em>.</li>
+<li>O'Neil, C. (2016). <em>Armas de destrucción matemática</em>.</li>
+<li>Reguillo, R. (2017). <em>Paisajes insurrectos</em>.</li>
+<li>Sunstein, C. (2017). <em>#Republic</em>.</li>
+<li>Noble, S. U. (2018). <em>Algorithms of Oppression</em>.</li>
+<li>Wolf, M. (2018). <em>Lector, vuelve a casa</em>.</li>
+</ul></div>
+<div><h3>Datos y actualidad</h3><ul>
+<li><a href="https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/">Pew Research Center (2025). Teens, Social Media and AI Chatbots 2025</a></li>
+<li><a href="https://www.pewresearch.org/2026/02/24/how-teens-use-and-view-ai">Pew Research Center (2026). How Teens Use and View AI</a></li>
+<li><a href="https://www.aljazeera.com/economy/2026/8/6/australias-under-16-social-media-ban-failing-study-shows-what-it-means">Al Jazeera (2026). Australia's under-16 social media ban failing</a></li>
+<li><a href="https://www.biobiochile.cl/noticias/sociedad/debate/2026/03/31/australia-endurecio-el-acceso-a-redes-para-menores-ellos-encontraron-como-burlar-el-sistema.shtml">BioBioChile (2026). Australia endureció el acceso a redes para menores</a></li>
+<li><a href="https://www.revistaeyn.com/tecnologia-cultura-digital/estudio-prohibicion-de-redes-a-menores-en-australia-ha-tenido-escaso-impacto-AC31223030">E&amp;N (2026). Prohibición en Australia ha tenido escaso impacto</a></li>
+<li><a href="https://www.perfil.com/internacional/australia-cumple-un-ano-con-la-prohibicion-de-redes-sociales-para-menores-de-16-anos-por-que-la-medida-no-funciono-como-esperaba-aAdrZ1Y5tGIs">Perfil (2026). Australia cumple un año con la prohibición</a></li>
+<li><a href="https://elordenmundial.com/protestas-generacion-z-asia-africa-america-latina-politica/">El Orden Mundial. Cómo la generación Z ha globalizado el hartazgo</a></li>
+<li><a href="https://es.ara.cat/opinion/generacion-z-desigualdad_129_5542818.html">Ara (2025). La generación Z contra la desigualdad</a></li>
+<li><a href="https://www.giga-hamburg.de/publications/giga-focus/from-screens-to-streets-a-new-wave-of-youth-led-protests">GIGA Hamburg. From Screens to Streets</a></li>
+<li><a href="https://www.ciperchile.cl/?p=190449">CIPER (2025). Entre piratas y plataformas</a></li>
+<li><a href="https://globalvoices.org/2025/11/24/the-flashpoint-generation-how-gen-z-is-rewriting-the-rules-of-protest-the-world-over/">Global Voices (2025). The flashpoint generation</a></li>
+<li><a href="https://www.nbcnews.com/tech/social-media/smartphones-youth-mental-health-jonathan-haidt-book-debate-rcna145928">NBC News (2024). Debate sobre The Anxious Generation</a></li>
+<li><a href="https://www.tes.com/magazine/teaching-learning/general/jonathan-haidt-anxious-generation-right-about-smartphones">TES (2025). Is Jonathan Haidt right about smartphones?</a></li>
+</ul>
+<p style="margin-top:12px;color:var(--mute)">Los años corresponden a la primera edición original; las traducciones pueden tener otras fechas.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>Tecnología y juventud desde el pensamiento complejo · diciembre de 2026</span><a href="#resumen">Volver arriba</a></div></footer>
+
+<button class="fab" id="top" type="button" aria-label="Volver arriba">↑</button>
+<button class="fab" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Barra de progreso + botón "arriba" */
+  var bar=d.querySelector('#prog i'),top=d.getElementById('top'),tick=false;
+  function onScroll(){
+    var h=root.scrollHeight-innerHeight,p=h>0?scrollY/h:0;
+    bar.style.transform='scaleX('+Math.min(1,Math.max(0,p))+')';
+    top.classList.toggle('show',scrollY>700);
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+  /* Sección activa en la navegación */
+  var links=[].slice.call(d.querySelectorAll('nav a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var secs=links.map(function(a){return d.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current')});
+          var a=map[e.target.id];
+          if(a){a.classList.add('on');a.setAttribute('aria-current','true');
+            var sc=a.parentNode;sc.scrollTo({left:a.offsetLeft-sc.clientWidth/2+a.clientWidth/2,behavior:reduce?'auto':'smooth'})}
+        }
+      });
+    },{rootMargin:'-35% 0px -60% 0px'});
+    secs.forEach(function(s){spy.observe(s)});
+
+    /* Aparición suave de bloques */
+    var targets=d.querySelectorAll('.figs>div,.concl>p,.three>div,dl.cx>div,.side,.gz>div,.risk>p,.vs,.crit>div,ol.str>li,.loop>div,.props>div,.read,.final,table,.bars');
+    var rv=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(t,i){
+      t.classList.add('rv');
+      t.style.transitionDelay=((i%4)*70)+'ms';
+      rv.observe(t);
+    });
+    /* Las barras comparativas se animan cuando su contenedor .side entra en pantalla */
+    d.querySelectorAll('.side').forEach(function(s){
+      if(s.querySelector('.bars')){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(s)}
+    });
+  } else {
+    root.classList.remove('js');
+  }
+
+  /* Tema claro / oscuro */
+  var btn=d.getElementById('theme');
+  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
